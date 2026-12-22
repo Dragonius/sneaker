@@ -78,7 +78,6 @@ The mission timer is available in the bottom left corner. Clicking on the timer 
 
 ### Still missing
 MAPS
-MISSILES
 SHELLS
 etc
 
