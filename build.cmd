@@ -4,10 +4,10 @@ REM set GOPATH=D:\Ohjelmointi\D:\Ohjelmointi\gopath
 REM set GOVERSIONINFO=D:\Ohjelmointi\gopath\bin\windows_386
 set GOROOT=D:\Ohjelmointi\go
 set GOPATH=D:\Ohjelmointi\gopath
-set GOVERSIONINFO=D:\Ohjelmointi\gopath120\bin\windows_386
-set 2PATH=%PATH%
-set PATH=%PATH%;%GOROOT%\bin;%GOVERSIONINFO%;D:\Ohjelmointi\node-v20;D:\Ohjelmointi\node-v20\node_modules\corepack\shims
-set GOARCH=386
+set GOVERSIONINFO=D:\Ohjelmointi\gopath\bin\windows_386
+set PATHB=%PATH%
+set PATH=%PATH%;%GOROOT%\bin;%GOVERSIONINFO%;D:\Ohjelmointi\node-v18;D:\Ohjelmointi\node-v18\node_modules\corepack\shims
+set GOARCH=amd64
 
 echo Cleaning up...
 del sneaker.exe 2>NUL
@@ -27,4 +27,5 @@ D:\Ohjelmointi\go\bin\go generate
 D:\Ohjelmointi\go\bin\go build -o ..\..\sneaker.exe
 cd ..\..
 echo Done.
-set PATH=%2PATH%
+set PATH=%PATHB%
+@echo on

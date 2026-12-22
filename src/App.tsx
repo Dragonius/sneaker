@@ -4,15 +4,7 @@ import { BiLoader } from "react-icons/bi";
 import { Link, Redirect, Route, Switch } from "react-router-dom";
 import useFetch, { CachePolicies } from "use-http";
 import { Map } from "./components/Map";
-import { Caucasus } from "./dcs/maps/Caucasus";
-import { Sinai } from "./dcs/maps/Sinai";
-import { Syria } from "./dcs/maps/Syria";
-import { PersianGulf } from "./dcs/maps/PersianGulf";
-import { Marianas } from "./dcs/maps/Marianas";
-import { Falklands } from "./dcs/maps/Falklands";
-import { Normandy } from "./dcs/maps/Normandy";
-import { Nevada } from "./dcs/maps/Nevada";
-import { Kola } from "./dcs/maps/Kola";
+
 import { DCSMap } from "./dcs/maps/DCSMap";
 import { Server, serverStore } from "./stores/ServerStore";
 import { route } from "./util";
@@ -171,34 +163,7 @@ function ServerContainer({ serverName }: { serverName: string }) {
     );
   }
 
-  if (loading || !refLat || !refLng) {
-    return (
-      <BiLoader className="h-6 w-6 text-blue-400 animate-spin my-auto mx-auto" />
-    );
-  }
-
-  let dcsMap: DCSMap | null = null;
-    console.log(refLat, refLng);
-  if (refLat >= 38 && refLat <= 48 && refLng >= 26 && refLng <= 48) {
-    dcsMap = Caucasus;
-  } else if (refLat >= 25 && refLat < 34 && refLng >= 27 && refLng <= 37) {
-    dcsMap = Sinai;
-  } else if (refLat >= 28 && refLat < 38 && refLng >= 27 && refLng <= 42) {
-    dcsMap = Syria;
-  } else if (refLat >= 20 && refLat <= 33 && refLng >= 46 && refLng <= 64) {
-    dcsMap = PersianGulf;
-  } else if (refLat >= 7 && refLat <= 23 && refLng >= 136 && refLng <= 153) {
-    dcsMap = Marianas;
-  } else if (refLat >= -59 && refLat <= -45 && refLng >= -88 && refLng <= -38) {
-    dcsMap = Falklands;
-  } else if (refLat >= 48 && refLat <= 52 && refLng >= -4 && refLng <= 4) {
-    dcsMap = Normandy;
-  } else if (refLat >= 32 && refLat <= 40 && refLng >= -122 && refLng <= -112) {
-    dcsMap = Nevada;
-  } else if (refLat >= 62 && refLat <= 73 && refLng >= -4 && refLng <= 40) {
-	dcsMap = Kola;
-  } else {
-    console.log(refLat, refLng);
+  if (mapDetectFailed) {
     return (
       <div className="p-2 border border-red-400 bg-red-100 text-red-400">
         Failed to detect map. Please include the following in a bug report: (
