@@ -667,13 +667,15 @@ export function Map({ dcsMap }: { dcsMap: DCSMap }) {
       zoom: 8,
       seamlessZoom: true,
       fpsOnInteracting: 60,
-      attribution: null,
       baseLayer: new maptalks.TileLayer("base", {
         urlTemplate:
-          "https://cartodb-basemaps-{s}.global.ssl.fastly.net/dark_nolabels/{z}/{x}/{y}.png",
+          "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+          //"http://localhost:7788/tiles/{z}/{x}/{y}.png",
         subdomains: ["a", "b", "c"],
+        attribution: '© OpenStreetMap contributors',
+        cssFilter: "invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%)",
         maxCacheSize: 2048,
-        hitDetect: false,
+        hitDetect: true,
       }),
       layers: [
         new maptalks.VectorLayer("airports", [], {

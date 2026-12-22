@@ -2,8 +2,8 @@
 REM set GOROOT=D:\Ohjelmointi\go
 REM set GOPATH=D:\Ohjelmointi\D:\Ohjelmointi\gopath
 REM set GOVERSIONINFO=D:\Ohjelmointi\gopath\bin\windows_386
-set GOROOT=D:\Ohjelmointi\go120
-set GOPATH=D:\Ohjelmointi\gopath120
+set GOROOT=D:\Ohjelmointi\go
+set GOPATH=D:\Ohjelmointi\gopath
 set GOVERSIONINFO=D:\Ohjelmointi\gopath120\bin\windows_386
 set 2PATH=%PATH%
 set PATH=%PATH%;%GOROOT%\bin;%GOVERSIONINFO%;D:\Ohjelmointi\node-v20;D:\Ohjelmointi\node-v20\node_modules\corepack\shims
@@ -23,8 +23,8 @@ call yarn
 call yarn build
 echo Building sneaker.exe ...
 cd cmd\sneaker-server
-go generate
-go build -o ..\..\sneaker.exe
+D:\Ohjelmointi\go\bin\go generate
+D:\Ohjelmointi\go\bin\go build -o ..\..\sneaker.exe
 cd ..\..
 echo Done.
 set PATH=%2PATH%

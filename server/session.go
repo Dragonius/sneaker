@@ -113,9 +113,11 @@ func (s *serverSession) updateLoop() {
 		}
 
 		currentOffset = s.state.offset
+		err := s.publish("SESSION_RADAR_SNAPSHOT", data)
 		s.state.Unlock()
-
-		s.publish("SESSION_RADAR_SNAPSHOT", data)
+		if err != nil {
+			log.Printf("[session:%v] failed to publish snapshot: %v", s.server.Name, err)
+		}
 	}
 }
 

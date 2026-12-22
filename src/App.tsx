@@ -1,21 +1,19 @@
 import classNames from "classnames";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { BiLoader } from "react-icons/bi";
 import { Link, Redirect, Route, Switch } from "react-router-dom";
 import useFetch, { CachePolicies } from "use-http";
 import { Map } from "./components/Map";
-import { Afghanistan } from "./dcs/maps/Afghanistan";
 import { Caucasus } from "./dcs/maps/Caucasus";
-import { DCSMap } from "./dcs/maps/DCSMap";
-import { Marianas } from "./dcs/maps/Marianas";
-import { PersianGulf } from "./dcs/maps/PersianGulf";
 import { Sinai } from "./dcs/maps/Sinai";
 import { Syria } from "./dcs/maps/Syria";
+import { PersianGulf } from "./dcs/maps/PersianGulf";
+import { Marianas } from "./dcs/maps/Marianas";
 import { Falklands } from "./dcs/maps/Falklands";
 import { Normandy } from "./dcs/maps/Normandy";
-import { TheChannel } from "./dcs/maps/TheChannel";
 import { Nevada } from "./dcs/maps/Nevada";
 import { Kola } from "./dcs/maps/Kola";
+import { DCSMap } from "./dcs/maps/DCSMap";
 import { Server, serverStore } from "./stores/ServerStore";
 import { route } from "./util";
 
@@ -23,6 +21,32 @@ type ServerMetadata = {
   name: string;
   players: Array<{ name: string; type: string }>;
 };
+
+async function loadDcsMapByCoords(
+  refLat: number,
+  refLng: number
+): Promise<DCSMap | null> {
+  if (refLat >= 38 && refLat <= 48 && refLng >= 26 && refLng <= 48) {
+    return (await import(/* webpackChunkName: "map-caucasus" */ "./dcs/maps/Caucasus")).Caucasus;
+  } else if (refLat >= 25 && refLat < 34 && refLng >= 27 && refLng <= 37) {
+    return (await import(/* webpackChunkName: "map-sinai" */ "./dcs/maps/Sinai")).Sinai;
+  } else if (refLat >= 28 && refLat < 38 && refLng >= 27 && refLng <= 42) {
+    return (await import(/* webpackChunkName: "map-syria" */ "./dcs/maps/Syria")).Syria;
+  } else if (refLat >= 20 && refLat <= 33 && refLng >= 46 && refLng <= 64) {
+    return (await import(/* webpackChunkName: "map-persiangulf" */ "./dcs/maps/PersianGulf")).PersianGulf;
+  } else if (refLat >= 7 && refLat <= 23 && refLng >= 136 && refLng <= 153) {
+    return (await import(/* webpackChunkName: "map-marianas" */ "./dcs/maps/Marianas")).Marianas;
+  } else if (refLat >= -59 && refLat <= -45 && refLng >= -88 && refLng <= -38) {
+    return (await import(/* webpackChunkName: "map-falklands" */ "./dcs/maps/Falklands")).Falklands;
+  } else if (refLat >= 48 && refLat <= 52 && refLng >= -4 && refLng <= 4) {
+    return (await import(/* webpackChunkName: "map-normandy" */ "./dcs/maps/Normandy")).Normandy;
+  } else if (refLat >= 32 && refLat <= 40 && refLng >= -122 && refLng <= -112) {
+    return (await import(/* webpackChunkName: "map-nevada" */ "./dcs/maps/Nevada")).Nevada;
+  } else if (refLat >= 62 && refLat <= 73 && refLng >= -4 && refLng <= 40) {
+    return (await import(/* webpackChunkName: "map-kola" */ "./dcs/maps/Kola")).Kola;
+  }
+  return null;
+}
 
 function ServerOption({ server }: { server: ServerMetadata }) {
   return (
@@ -86,6 +110,9 @@ function ServerConnectModal() {
 }
 
 function ServerContainer({ serverName }: { serverName: string }) {
+  const [dcsMap, setDcsMap] = useState<DCSMap | null>(null);
+  const [mapDetectFailed, setMapDetectFailed] = useState(false);
+
   const [refLat, refLng] = serverStore((state) => {
     const globalObj = state.entities.get(0);
     if (!globalObj) return [undefined, undefined];
@@ -112,6 +139,25 @@ function ServerContainer({ serverName }: { serverName: string }) {
       return () => serverStore.setState({ server: null });
     }
   }, [server, error, loading]);
+
+  useEffect(() => {
+    if (refLat === undefined || refLng === undefined) return;
+    let cancelled = false;
+    setMapDetectFailed(false);
+
+    loadDcsMapByCoords(refLat, refLng).then((loadedMap) => {
+      if (cancelled) return;
+      if (!loadedMap) {
+        setMapDetectFailed(true);
+      } else {
+        setDcsMap(loadedMap);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [refLat, refLng]);
 
   if (response.status === 404) {
     return <Redirect to="/" />;
@@ -151,8 +197,6 @@ function ServerContainer({ serverName }: { serverName: string }) {
     dcsMap = Nevada;
   } else if (refLat >= 62 && refLat <= 73 && refLng >= -4 && refLng <= 40) {
 	dcsMap = Kola;
-    } else if (refLat >= 28 && refLat <= 39 && refLng >= 60 && refLng <= 74) {
-	dcsMap = Afghanistan;
   } else {
     console.log(refLat, refLng);
     return (
@@ -160,6 +204,12 @@ function ServerContainer({ serverName }: { serverName: string }) {
         Failed to detect map. Please include the following in a bug report: (
         {refLat}, {refLng})
       </div>
+    );
+  }
+
+  if (loading || refLat === undefined || refLng === undefined || !dcsMap) {
+    return (
+      <BiLoader className="h-6 w-6 text-blue-400 animate-spin my-auto mx-auto" />
     );
   }
 

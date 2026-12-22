@@ -20,6 +20,9 @@ type httpServer struct {
 	config   *Config
 	sessions map[string]*serverSession
 	discord  *DiscordIntegration
+
+	//caching
+	tileCache sync.Map
 }
 
 func newHttpServer(config *Config) *httpServer {
@@ -174,6 +177,7 @@ func (h *httpServer) streamServerEvents(w http.ResponseWriter, r *http.Request) 
 
 	w.Header().Set("Content-Type", "text/event-stream")
 	w.Header().Set("Cache-Control", "no-cache")
+	w.Header().Set("User-Agent", "Sneaker: dcs map status")
 	w.Header().Set("Connection", "keep-alive")
 	w.Header().Set("Transfer-Encoding", "chunked")
 
@@ -252,6 +256,7 @@ func Run(config *Config) error {
 	r.Get("/static/*", server.serveEmbeddedStaticAssets)
 	r.Get("/api/servers", server.getServerList)
 	r.Get("/api/servers/{serverName}", server.getServer)
+	r.Get("/tiles/{z}/{x}/{y}.png", server.tileHandler)
 	r.Get("/api/servers/{serverName}/events", server.streamServerEvents)
 
 	if config.Discord != nil {
