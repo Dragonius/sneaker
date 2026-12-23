@@ -33,8 +33,8 @@ export const missiles: Record<string, Missile> = {
     "AIM_9X": new Missile("AIM_9X"),
     "BGM-109C Tomahawk": new Missile("BGM-109C_Tomahawk"),
     "HAWK-RAKETA": new Missile("HAWK_RAKETA"),
-    "MIM-104": new Missile("MIM_104"),
     "MIM-104 Patriot": new Missile("MIM-104_Patriot"),
+    "MIM-104": new Missile("MIM_104"),
     "MIM-23B Hawk": new Missile("MIM_23B_Hawk"),
     "MIM-23K Hawk": new Missile("MIM_23K_Hawk"),
     "P-27PE": new Missile("P_27PE"),
@@ -45,12 +45,12 @@ export const missiles: Record<string, Missile> = {
     "R-60M": new Missile("R_60M"),
     "R-73 (AA-11 Archer)": new Missile("R_73_(AA_11_Archer)"),
     "R-77 (AA-12 Adder)": new Missile("R_77_(AA_12_Adder)"),
+    "ROLAND-R": new Missile("ROLAND_R"),
     "SA48H6E2": new Missile("SA48H6E2"),
     "SA9M38M1": new Missile("SA9M38M1"),
     "SM-2": new Missile("SM_2"),
     "Vikhr-M": new Missile("Vikhr_M"),
     "X-58": new Missile("X_58"),
-    "ROLAND-R": new Missile("ROLAND_R"),
 };
 
 
