@@ -10,7 +10,7 @@ rm dist/*.js
 rm dist/*.html
 rm dist/*.css
 
-go install github.com/josephspurrier/goversioninfo/cmd/goversioninfo@latest
+go install github.com/josephspurrier/goversioninfo/cmd/goversioninfo@v1.4.0
 yarn
 yarn build
 
