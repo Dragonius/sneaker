@@ -52,6 +52,7 @@ export const planes: Record<string, Plane> = {
   "F-14A": new Plane("F_14A"),
   "F-14A-135-GR": new Plane("F_14A_135_GR"),
   "F-14B": new Plane("F_14B"),
+  "F-14U": new Plane("F_14U"),
   "F-15C": new Plane("F_15C"),
   "F-15E": new Plane("F_15E"),
   "F-16A MLU": new Plane("F_16A_MLU"),
